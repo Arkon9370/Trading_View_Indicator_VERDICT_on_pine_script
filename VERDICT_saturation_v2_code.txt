@@ -1,0 +1,727 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © Za_Warudo
+//@version=4
+
+//verdict v8.2
+
+
+
+study(title="VERDICT saturation v2", shorttitle="V2", overlay=false)
+
+
+
+///////////////////////////////////////MOVING AVERAGE//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//ema vs price
+
+ema5vote1=iff(ema(high,5)==close,0,iff(close>ema(high,5),1,-1))
+ema5vote2=iff(ema(close,5)==close,0,iff(close>ema(close,5),1,-1))
+ema5vote3=iff(ema(low,5)==close,0,iff(close>ema(low,5),1,-1))
+
+ema5sum=ema5vote1+ema5vote2+ema5vote3
+
+ema10vote1=iff(ema(high,10)==close,0,iff(close>ema(high,10),1,-1))
+ema10vote2=iff(ema(close,10)==close,0,iff(close>ema(close,10),1,-1))
+ema10vote3=iff(ema(low,10)==close,0,iff(close>ema(low,10),1,-1))
+
+ema10sum=ema10vote1+ema10vote2+ema10vote3
+
+ema20vote1=iff(ema(high,20)==close,0,iff(close>ema(high,20),1,-1))
+ema20vote2=iff(ema(close,20)==close,0,iff(close>ema(close,20),1,-1))
+ema20vote3=iff(ema(low,20)==close,0,iff(close>ema(low,20),1,-1))
+
+ema20sum=ema20vote1+ema20vote2+ema20vote3
+
+ema30vote1=iff(ema(high,30)==close,0,iff(close>ema(high,30),1,-1))
+ema30vote2=iff(ema(close,30)==close,0,iff(close>ema(close,30),1,-1))
+ema30vote3=iff(ema(low,30)==close,0,iff(close>ema(low,30),1,-1))
+
+ema30sum=ema30vote1+ema30vote2+ema30vote3
+
+ema50vote1=iff(ema(high,50)==close,0,iff(close>ema(high,50),1,-1))
+ema50vote2=iff(ema(close,50)==close,0,iff(close>ema(close,50),1,-1))
+ema50vote3=iff(ema(low,50)==close,0,iff(close>ema(low,50),1,-1))
+
+ema50sum=ema50vote1+ema50vote2+ema50vote3
+
+ema100vote1=iff(ema(high,100)==close,0,iff(close>ema(high,100),1,-1))
+ema100vote2=iff(ema(close,100)==close,0,iff(close>ema(close,100),1,-1))
+ema100vote3=iff(ema(low,100)==close,0,iff(close>ema(low,100),1,-1))
+
+ema100sum=ema100vote1+ema100vote2+ema100vote3
+
+ema200vote1=iff(ema(high,200)==close,0,iff(close>ema(high,200),1,-1))
+ema200vote2=iff(ema(close,200)==close,0,iff(close>ema(close,200),1,-1))
+ema200vote3=iff(ema(low,200)==close,0,iff(close>ema(low,200),1,-1))
+
+ema200sum=ema200vote1+ema200vote2+ema200vote3
+
+
+//sma vs price
+
+sma5vote1=iff(sma(high,5)==close,0,iff(close>sma(high,5),1,-1))
+sma5vote2=iff(sma(close,5)==close,0,iff(close>sma(close,5),1,-1))
+sma5vote3=iff(sma(low,5)==close,0,iff(close>sma(low,5),1,-1))
+
+sma5sum=sma5vote1+sma5vote2+sma5vote3
+
+sma10vote1=iff(sma(high,10)==close,0,iff(close>sma(high,10),1,-1))
+sma10vote2=iff(sma(close,10)==close,0,iff(close>sma(close,10),1,-1))
+sma10vote3=iff(sma(low,10)==close,0,iff(close>sma(low,10),1,-1))
+
+sma10sum=sma10vote1+sma10vote2+sma10vote3
+
+sma20vote1=iff(sma(high,20)==close,0,iff(close>sma(high,20),1,-1))
+sma20vote2=iff(sma(close,20)==close,0,iff(close>sma(close,20),1,-1))
+sma20vote3=iff(sma(low,20)==close,0,iff(close>sma(low,20),1,-1))
+
+sma20sum=sma20vote1+sma20vote2+sma20vote3
+
+sma30vote1=iff(sma(high,30)==close,0,iff(close>sma(high,30),1,-1))
+sma30vote2=iff(sma(close,30)==close,0,iff(close>sma(close,30),1,-1))
+sma30vote3=iff(sma(low,30)==close,0,iff(close>sma(low,30),1,-1))
+
+sma30sum=sma30vote1+sma30vote2+sma30vote3
+
+sma50vote1=iff(sma(high,50)==close,0,iff(close>sma(high,50),1,-1))
+sma50vote2=iff(sma(close,50)==close,0,iff(close>sma(close,50),1,-1))
+sma50vote3=iff(sma(low,50)==close,0,iff(close>sma(low,50),1,-1))
+
+sma50sum=sma50vote1+sma50vote2+sma50vote3
+
+sma100vote1=iff(sma(high,100)==close,0,iff(close>sma(high,100),1,-1))
+sma100vote2=iff(sma(close,100)==close,0,iff(close>sma(close,100),1,-1))
+sma100vote3=iff(sma(low,100)==close,0,iff(close>sma(low,100),1,-1))
+
+sma100sum=sma100vote1+sma100vote2+sma100vote3
+
+sma200vote1=iff(sma(high,200)==close,0,iff(close>sma(high,200),1,-1))
+sma200vote2=iff(sma(close,200)==close,0,iff(close>sma(close,200),1,-1))
+sma200vote3=iff(sma(low,200)==close,0,iff(close>sma(low,200),1,-1))
+
+sma200sum=sma200vote1+sma200vote2+sma200vote3
+
+//MA verdict       
+verdictsum1 = (ema5vote1 + ema5vote2 + ema5vote3 + ema10vote1 + ema10vote2 + ema10vote3 + sma5vote1 + sma5vote2 + sma5vote3 + sma10vote1 + sma10vote2 + sma10vote3)/12
+//verdictrating1 = iff(verdictsum1==0,0,iff(verdictsum1>0,1,-1))
+
+verdictsum2 = (ema20vote1 + ema20vote2 + ema20vote3 + ema30vote1 + ema30vote2 + ema30vote3 + ema50vote1 + ema50vote2 + ema50vote3 + sma20vote1 + sma20vote2 + sma20vote3 + sma30vote1 + sma30vote2 + sma30vote3 + sma50vote1 + sma50vote2 + sma50vote3)/18
+//verdictrating2 = iff(verdictsum2==0,0,iff(verdictsum2>0,1,-1))
+
+verdictsum3 = (ema100vote1 + ema100vote2 + ema100vote3 + ema200vote1 + ema200vote2 + ema200vote3 + sma100vote1 + sma100vote2 + sma100vote3 + sma200vote1 + sma200vote2 + sma200vote3)/12
+//verdictrating3 = iff(verdictsum3==0,0,iff(verdictsum3>0,1,-1))
+
+
+
+
+/////////////////////////////////////////////////////////CROSSOVER///////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+//crossovers
+
+//ema vs ema
+
+ee520vote1=iff(ema(high,5)==ema(high,20),0,iff(ema(high,5)>ema(high,20),1,-1))
+ee520vote2=iff(ema(close,5)==ema(close,20),0,iff(ema(close,5)>ema(close,20),1,-1))
+ee520vote3=iff(ema(low,5)==ema(low,20),0,iff(ema(low,5)>ema(low,20),1,-1))
+
+ee520sum = ee520vote1 + ee520vote2 + ee520vote3
+
+ee2050vote1=iff(ema(high,20)==ema(high,50),0,iff(ema(high,20)>ema(high,50),1,-1))
+ee2050vote2=iff(ema(close,20)==ema(close,50),0,iff(ema(close,20)>ema(close,50),1,-1))
+ee2050vote3=iff(ema(low,20)==ema(low,50),0,iff(ema(low,20)>ema(low,50),1,-1))
+
+ee2050sum = ee2050vote1 + ee2050vote2 + ee2050vote3
+
+ee50200vote1=iff(ema(high,50)==ema(high,200),0,iff(ema(high,50)>ema(high,200),1,-1))
+ee50200vote2=iff(ema(close,50)==ema(close,200),0,iff(ema(close,50)>ema(close,200),1,-1))
+ee50200vote3=iff(ema(low,50)==ema(low,200),0,iff(ema(low,50)>ema(low,200),1,-1))
+
+ee50200sum = ee50200vote1 + ee50200vote2 +ee50200vote3
+
+//sma vs sma
+
+ss520vote1=iff(sma(high,5)==sma(high,20),0,iff(sma(high,5)>sma(high,20),1,-1))
+ss520vote2=iff(sma(close,5)==sma(close,20),0,iff(sma(close,5)>sma(close,20),1,-1))
+ss520vote3=iff(sma(low,5)==sma(low,20),0,iff(sma(low,5)>sma(low,20),1,-1))
+
+ss520sum = ss520vote1 + ss520vote2 + ss520vote3
+
+ss2050vote1=iff(sma(high,20)==sma(high,50),0,iff(sma(high,20)>sma(high,50),1,-1))
+ss2050vote2=iff(sma(close,20)==sma(close,50),0,iff(sma(close,20)>sma(close,50),1,-1))
+ss2050vote3=iff(sma(low,20)==sma(low,50),0,iff(sma(low,20)>sma(low,50),1,-1))
+
+ss2050sum = ss2050vote1 + ss2050vote2 + ss2050vote3
+
+ss50200vote1=iff(sma(high,50)==sma(high,200),0,iff(sma(high,50)>sma(high,200),1,-1))
+ss50200vote2=iff(sma(close,50)==sma(close,200),0,iff(sma(close,50)>sma(close,200),1,-1))
+ss50200vote3=iff(sma(low,50)==sma(low,200),0,iff(sma(low,50)>sma(low,200),1,-1))
+
+ss50200sum = ss50200vote1 + ss50200vote2 +ss50200vote3
+
+//ema vs sma
+
+es520vote1=iff(ema(high,5)==sma(high,20),0,iff(ema(high,5)>sma(high,20),1,-1))
+es520vote2=iff(ema(close,5)==sma(close,20),0,iff(ema(close,5)>sma(close,20),1,-1))
+es520vote3=iff(ema(low,5)==sma(low,20),0,iff(ema(low,5)>sma(low,20),1,-1))
+
+es520sum = es520vote1 + es520vote2 + es520vote3
+
+es2050vote1=iff(ema(high,20)==sma(high,50),0,iff(ema(high,20)>sma(high,50),1,-1))
+es2050vote2=iff(ema(close,20)==sma(close,50),0,iff(ema(close,20)>sma(close,50),1,-1))
+es2050vote3=iff(ema(low,20)==sma(low,50),0,iff(ema(low,20)>sma(low,50),1,-1))
+
+es2050sum = es2050vote1 + es2050vote2 + es2050vote3
+
+es50200vote1=iff(ema(high,50)==sma(high,200),0,iff(ema(high,50)>sma(high,200),1,-1))
+es50200vote2=iff(ema(close,50)==sma(close,200),0,iff(ema(close,50)>sma(close,200),1,-1))
+es50200vote3=iff(ema(low,50)==sma(low,200),0,iff(ema(low,50)>sma(low,200),1,-1))
+
+es50200sum = es50200vote1 + es50200vote2 +es50200vote3
+
+
+//CROSS verdict
+
+verdictsum4 = (ee520vote1 + ee520vote2 + ee520vote3 + ss520vote1 + ss520vote2 + ss520vote3 + es520vote1 + es520vote2 + es520vote3)/9
+//verdictrating4 = iff(verdictsum4==0,0,iff(verdictsum4>0,1,-1))
+
+verdictsum5 = (ee2050vote1 + ee2050vote2 + ee2050vote3 + ss2050vote1 + ss2050vote3 + ss2050vote3 + es2050vote1 + es2050vote3 + es2050vote3)/9
+//verdictrating5 = iff(verdictsum5==0,0,iff(verdictsum5>0,1,-1))
+
+verdictsum6 = (ee50200vote1 + ee50200vote2 + ee50200vote3 + ss50200vote1 + ss50200vote2 + ss50200vote3 + es50200vote1 + es50200vote2 + es50200vote3)/9
+//verdictrating6 = iff(verdictsum6==0,0,iff(verdictsum6>0,1,-1))
+
+
+
+
+
+
+
+///////////////////////////////////////VWAP//////////////////////////////////////////////////////
+
+
+
+
+
+
+//shorter time frame
+ishours2 = (timeframe.period=='60' or timeframe.period=='120' or timeframe.period=='180' or timeframe.period=='240') ? true : false
+defaultTimeFrame2 = timeframe.isminutes ? "D" : 
+   timeframe.isintraday ? "W" : timeframe.isdaily ? "M" : timeframe.isweekly ? "3M" : "12M"
+inputTimeFrame2 = ishours2 ? "W" : "Default"
+chosenTimeFrame2 = inputTimeFrame2 == "Default" ? defaultTimeFrame2 : inputTimeFrame2
+
+//longer time frame
+ishours3 = (timeframe.period=='60' or timeframe.period=='120' or timeframe.period=='180' or timeframe.period=='240') ? true : false
+defaultTimeFrame3 = timeframe.isminutes ? "W" : 
+   timeframe.isintraday ? "M" : timeframe.isdaily ? "3M" : timeframe.isweekly ? "6M" : "12M"
+inputTimeFrame3 = ishours3 ? "M" : "Default"
+chosenTimeFrame3 = inputTimeFrame3 == "Default" ? defaultTimeFrame3 : inputTimeFrame3
+
+
+
+
+f_vwap(anc,per,iyear,imon,iday,ihour,imin)=>
+    imp = timestamp(iyear,imon,iday,ihour,imin) == time
+    start = anc?security(syminfo.tickerid,per,time,barmerge.gaps_off, barmerge.lookahead_on):security(syminfo.tickerid,timeframe.period,time,barmerge.gaps_off, barmerge.lookahead_on)
+    newSession = anc?iff(change(start), 1, 0):iff(change(start) and imp, 1, 0)
+    vwapsum = hlc3*volume
+    vwapsum := barstate.isnew?newSession?vwapsum:vwapsum+vwapsum[1]:vwapsum[1]
+    volumesum = volume
+    volumesum := barstate.isnew?newSession?volumesum:volumesum+volumesum[1]:volumesum[1]
+    myvwap = vwapsum/volumesum
+    [myvwap]
+
+vanc = true
+
+vYear = 2019 
+vMonth = 1 
+vDay = 1 
+vHour = 9 
+vMinute = 15 
+
+
+sper = chosenTimeFrame2 
+lper = chosenTimeFrame3 
+
+[vwap1] = f_vwap(vanc,sper,vYear,vMonth,vDay,vHour,vMinute)
+[vwap2] = f_vwap(vanc,lper,vYear,vMonth,vDay,vHour,vMinute)
+//vwap3 = vwap(close)
+
+vwapvote1=iff(close==vwap1,0,iff(close>vwap1,1,-1))
+vwapvote2=iff(close==vwap2,0,iff(close>vwap2,1,-1))
+//vwapvote3=iff(close==vwap3,0,iff(close>vwap3,1,-1))
+
+//VWAP verdict
+
+verdictsum71 = vwapvote1
+//verdictrating7 = iff(verdictsum7==0,0,iff(verdictsum7>0,1,-1))
+
+verdictsum72 = vwapvote2
+//verdictrating18 = iff(verdictsum18==0,0,iff(verdictsum18>0,1,-1))
+
+
+
+
+
+
+
+
+
+///////////////////////////////////////CPR//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+//CPR
+
+ishours = (timeframe.period=='60' or timeframe.period=='120' or timeframe.period=='180' or timeframe.period=='240') ? true : false
+
+defaultTimeFrame = timeframe.isminutes ? "D" : 
+   timeframe.isintraday ? "W" : timeframe.isdaily ? "M" : timeframe.isweekly ? "3M" : "12M"
+inputTimeFrame = ishours ? "W" : "Default"
+chosenTimeFrame = inputTimeFrame == "Default" ? defaultTimeFrame : inputTimeFrame
+
+
+getSeriesD(e) =>
+    security(syminfo.tickerid, chosenTimeFrame, e, lookahead=barmerge.lookahead_on)
+
+Hd = getSeriesD(high[1])
+Ld = getSeriesD(low[1])
+Cd = getSeriesD(close[1])
+
+
+// Main Pivot with CPR
+Pd = (Hd + Ld + Cd) / 3
+BCd = (Hd + Ld) / 2
+TCd = (Pd - BCd) + Pd
+
+
+cprvote1 = iff(close>=BCd and close<=TCd,0,iff(close>Pd,1,-1))
+cprvote2 = iff(high>=BCd and high<=TCd,0,iff(high>Pd,1,-1))
+cprvote3 = iff(low>=BCd and low<=TCd,0,iff(low>Pd,1,-1))
+
+
+//CPR verdict
+
+verdictsum8 = (cprvote1 + cprvote2 + cprvote3)/3
+//verdictrating8 = iff(verdictsum8==0,0,iff(verdictsum8>0,1,-1))
+
+
+
+///////////////////////////////////////FIBONACCI PIVOTS//////////////////////////////////////////////////////
+
+
+
+
+
+
+//Fibonacci Pivots
+
+dR8 = Pd + ((Hd-Ld)*2.000)
+dR7 = Pd + ((Hd-Ld)*1.618)
+dR6 = Pd + ((Hd-Ld)*1.500)
+dR5 = Pd + ((Hd-Ld)*1.272)
+dR4 = Pd + ((Hd-Ld)*1.000)
+dR3 = Pd + ((Hd-Ld)*0.618)
+dR2 = Pd + ((Hd-Ld)*0.500)
+dR1 = Pd + ((Hd-Ld)*0.382)
+
+
+
+dS1 = Pd - ((Hd-Ld)*0.382)
+dS2 = Pd - ((Hd-Ld)*0.500)
+dS3 = Pd - ((Hd-Ld)*0.618)
+dS4 = Pd - ((Hd-Ld)*1.000)
+dS5 = Pd - ((Hd-Ld)*1.272)
+dS6 = Pd - ((Hd-Ld)*1.500)
+dS7 = Pd - ((Hd-Ld)*1.618)
+dS8 = Pd - ((Hd-Ld)*2.000)
+
+
+pivotvote0 = iff(close==Pd,0,iff(close>Pd,-1,1))
+
+pivotvote1 = iff(close==dR1,0,iff(close>dR1,-1,1))
+pivotvote2 = iff(close==dR2,0,iff(close>dR2,-1,1))
+pivotvote3 = iff(close==dR3,0,iff(close>dR3,-1,1))
+pivotvote4 = iff(close==dR4,0,iff(close>dR4,-1,1))
+pivotvote5 = iff(close==dR5,0,iff(close>dR5,-1,1))
+pivotvote6 = iff(close==dR6,0,iff(close>dR6,-1,1))
+pivotvote7 = iff(close==dR7,0,iff(close>dR7,-1,1))
+pivotvote8 = iff(close==dR8,0,iff(close>dR8,-1,1))
+
+pivotvote9= iff(close==dS1,0,iff(close<dS1,1,-1))
+pivotvote10= iff(close==dS2,0,iff(close<dS2,1,-1))
+pivotvote11= iff(close==dS3,0,iff(close<dS3,1,-1))
+pivotvote12= iff(close==dS4,0,iff(close<dS4,1,-1))
+pivotvote13= iff(close==dS5,0,iff(close<dS5,1,-1))
+pivotvote14= iff(close==dS6,0,iff(close<dS6,1,-1))
+pivotvote15= iff(close==dS7,0,iff(close<dS7,1,-1))
+pivotvote16= iff(close==dS8,0,iff(close<dS8,1,-1))
+
+
+//Fib Pivot verdict
+
+verdictsum9 =  (pivotvote0 + pivotvote1 + pivotvote2 + pivotvote3 + pivotvote4 + pivotvote5 + pivotvote6 + pivotvote7 + pivotvote8 + pivotvote9 + pivotvote10 + pivotvote11 + pivotvote12 + pivotvote13 + pivotvote14 + pivotvote15 + pivotvote16)/17
+//verdictrating9 = iff(verdictsum9==0,0,iff(verdictsum9>0,1,-1))
+
+
+
+
+
+
+///////////////////////////////////////HEIKEN ASHI//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+//Heiken Ashi
+
+data_heikinashi = heikinashi(syminfo.tickerid)
+
+o = security(data_heikinashi, timeframe.period, open)
+h = security(data_heikinashi, timeframe.period, high)
+l = security(data_heikinashi, timeframe.period, low)
+c = security(data_heikinashi, timeframe.period, close)
+
+havote0 = iff(c>o and o==l,1,iff(c<o and o==h,-1,0))
+
+//Heiken Ashi verdict
+
+verdictsum10 = havote0
+//verdictrating10 = iff(verdictsum10==0,0,iff(verdictsum10>0,1,-1))
+
+
+
+
+
+
+
+///////////////////////////////////////BNS INDICATORS//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+//Direct B/S indicators
+
+
+
+//MACD (macd)
+
+[macdline1,signalline1,histline1]=macd(close,12,26,9)
+[macdline2,signalline2,histline2]=macd(close,5,28,8)
+[macdline3,signalline3,histline3]=macd(close,18,88,10)
+
+macdvote1 = iff(histline1==histline1[1],0,iff(histline1>histline1[1],1,-1))
+macdvote2 = iff(histline2==histline2[1],0,iff(histline2>histline2[1],1,-1))
+macdvote3 = iff(histline3==histline3[1],0,iff(histline3>histline3[1],1,-1))
+
+macdvote4 = iff(macdline1==signalline1,0,iff(macdline1>signalline1,1,-1))
+macdvote5 = iff(macdline2==signalline2,0,iff(macdline2>signalline2,1,-1))
+macdvote6 = iff(macdline3==signalline3,0,iff(macdline3>signalline3,1,-1))
+
+macdsum = (macdvote1 + macdvote2 + macdvote3 + macdvote4 + macdvote5 + macdvote6)/6
+
+//SuperTrend (supertrend)
+
+[stline1,stdir1]=supertrend(2,20)
+[stline2,stdir2]=supertrend(3,20)
+[stline3,stdir3]=supertrend(5,20)
+
+stvote1 = iff(stline1==close,0,iff(close>stline1,1,-1))
+stvote2 = iff(stline2==close,0,iff(close>stline2,1,-1))
+stvote3 = iff(stline3==close,0,iff(close>stline3,1,-1))
+
+stsum = (stvote1 + stvote2 + stvote3)/3
+
+//ROC (roc)
+
+rocvote1=iff(roc(close,10)==0,0,iff(roc(close,10)>0,1,-1))
+rocvote2=iff(roc(close,50)==0,0,iff(roc(close,50)>0,1,-1))
+rocvote3=iff(roc(close,90)==0,0,iff(roc(close,90)>0,1,-1))
+
+
+rocsum = (rocvote1 + rocvote2 + rocvote3)/3
+
+
+//Aroon
+
+arupper1 = 100 * (highestbars(high, 14+1) + 14)/14
+arlower1 = 100 * (lowestbars(low, 14+1) + 14)/14
+
+arupper2 = 100 * (highestbars(high, 28+1) + 28)/28
+arlower2 = 100 * (lowestbars(low, 28+1) + 28)/28
+
+arupper3 = 100 * (highestbars(high, 49+1) + 49)/49
+arlower3 = 100 * (lowestbars(low, 49+1) + 49)/49
+
+arvote1=iff(arupper1==arlower1,0,iff(arupper1>arlower1,1,-1))
+arvote2=iff(arupper2==arlower2,0,iff(arupper2>arlower2,1,-1))
+arvote3=iff(arupper3==arlower3,0,iff(arupper3>arlower3,1,-1))
+
+
+arsum = (arvote1 + arvote2 + arvote3)/3
+
+
+//Alligator
+
+smma(src, length) =>
+	smma =  0.0
+	smaline = sma(src,length)
+	smma := na(smma[1]) ? smaline : (smma[1] * (length - 1) + src) / length
+	smma
+
+jaw1 = smma(hl2, 11)[8]
+teeth1= smma(hl2, 6)[5]
+lips1 = smma(hl2, 3)[3]
+
+jaw2 = smma(hl2, 13)[8]
+teeth2= smma(hl2, 8)[5]
+lips2 = smma(hl2, 5)[3]
+
+jaw3 = smma(hl2, 22)[12]
+teeth3= smma(hl2, 14)[8]
+lips3 = smma(hl2, 9)[5]
+
+
+alligatorvote1=iff((close<jaw1 and close>lips1) or (close>jaw1 and close<lips1),0,iff(close>lips1,iff(lips1>teeth1,iff(teeth1>jaw1,1,0),0),iff(lips1<teeth1,iff(teeth1<jaw1,-1,0),0)))
+alligatorvote2=iff((close<jaw2 and close>lips2) or (close>jaw2 and close<lips2),0,iff(close>lips2,iff(lips2>teeth2,iff(teeth2>jaw2,1,0),0),iff(lips2<teeth2,iff(teeth2<jaw2,-1,0),0)))
+alligatorvote3=iff((close<jaw3 and close>lips3) or (close>jaw3 and close<lips3),0,iff(close>lips3,iff(lips3>teeth3,iff(teeth3>jaw3,1,0),0),iff(lips3<teeth3,iff(teeth3<jaw3,-1,0),0)))
+
+
+alligatorsum = (alligatorvote1 + alligatorvote2 + alligatorvote3)/3
+
+
+//DMI (DMI)
+
+[diplus1,diminus1,adx1] = dmi(9,9)
+[diplus2,diminus2,adx2] = dmi(14,14)
+[diplus3,diminus3,adx3] = dmi(21,21)
+
+dmivote1=iff(adx1<=20,0,iff(diplus1>diminus1,1,-1))
+dmivote2=iff(adx2<=20,0,iff(diplus2>diminus2,1,-1))
+dmivote3=iff(adx3<=20,0,iff(diplus3>diminus3,1,-1))
+
+
+dmisum = (dmivote1 + dmivote2 + dmivote3)/3
+
+//Awesome
+
+awe1 = sma(hl2,3) - sma(hl2,27)
+awe2 = sma(hl2,5) - sma(hl2,34)
+awe3 = sma(hl2,9) - sma(hl2,56)
+
+awesomevote1=iff(change(awe1)==0,0,iff(change(awe1)>0,1,-1))
+awesomevote2=iff(change(awe2)==0,0,iff(change(awe2)>0,1,-1))
+awesomevote3=iff(change(awe3)==0,0,iff(change(awe3)>0,1,-1))
+
+
+awesomesum = (awesomevote1 + awesomevote2 + awesomevote3)/3
+
+//Momentum (mom)
+
+mom1 = mom(close,10)
+mom2 = mom(close,50)
+mom3 = mom(close,90)
+
+momvote1=iff(mom1==0,0,iff(mom1>0,1,-1))
+momvote2=iff(mom2==0,0,iff(mom2>0,1,-1))
+momvote3=iff(mom3==0,0,iff(mom3>0,1,-1))
+
+momsum = (momvote1 + momvote2 + momvote3)/3
+
+//Chande mom (cmo)
+
+cmo1 = cmo(close,10)
+cmo2 = cmo(close,50)
+cmo3 = cmo(close,90)
+
+cmovote1=iff(cmo1==0,0,iff(cmo1>0,1,-1))
+cmovote2=iff(cmo2==0,0,iff(cmo2>0,1,-1))
+cmovote3=iff(cmo3==0,0,iff(cmo3>0,1,-1))
+
+cmosum = (cmovote1 + cmovote2 + cmovote3)/3
+
+
+//Parabolic SAR (sar)
+
+psar1 = sar(0.005,0.005,0.05)
+psar2 = sar(0.01,0.01,0.1)
+psar3 = sar(0.02,0.02,0.2)
+
+psarvote1=iff(close==psar1,0,iff(close>psar1,1,-1))
+psarvote2=iff(close==psar2,0,iff(close>psar2,1,-1))
+psarvote3=iff(close==psar3,0,iff(close>psar3,1,-1))
+
+psarsum = (psarvote1 + psarvote2 + psarvote3)/3
+
+
+
+
+//MACD and DMI verdict
+
+verdictsum11 = (macdsum + dmisum)
+//verdictrating11 = iff(verdictsum11==0,0,iff(verdictsum11>0,1,-1))
+
+//SuperTrend and Parabolic SAR verdict
+
+verdictsum12 = (stsum + psarsum)
+//verdictrating12 = iff(verdictsum12==0,0,iff(verdictsum12>0,1,-1))
+
+//ROC and MOM and CMO verdict
+
+verdictsum13 = (rocsum + momsum + cmosum)
+//verdictrating13 = iff(verdictsum13==0,0,iff(verdictsum13>0,1,-1))
+
+//Aroon and Awesome verdict
+
+verdictsum14 = (arsum + awesomesum)
+//verdictrating14 = iff(verdictsum14==0,0,iff(verdictsum14>0,1,-1))
+
+//Alligator verdict
+
+verdictsum15 = alligatorsum
+//verdictrating15 = iff(verdictsum15==0,0,iff(verdictsum15>0,1,-1))
+
+
+
+
+
+
+///////////////////////////////////////OVER BNS OSCILLATORS//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+//OVER B/S oscillators
+
+//RSI (rsi)
+
+rsivote1=iff(rsi(close,5)<70 and rsi(close,5)>30,0,iff(rsi(close,5)>=70,-1,1))
+rsivote2=iff(rsi(close,14)<70 and rsi(close,14)>30,0,iff(rsi(close,14)>=70,-1,1))
+rsivote3=iff(rsi(close,20)<70 and rsi(close,20)>30,0,iff(rsi(close,20)>=70,-1,1))
+
+//RSI verdict
+rsisum = (rsivote1 + rsivote2 + rsivote3)/3
+
+//Stoch (stoch)
+
+stoch1 = sma(stoch(close, high, low, 5), 3)
+stoch2 = sma(stoch(close, high, low, 14), 3)
+stoch3 = sma(stoch(close, high, low, 20), 3)
+
+stochvote1=iff(stoch1<80 and stoch1>20,0,iff(stoch1>=80,-1,1))
+stochvote2=iff(stoch2<80 and stoch2>20,0,iff(stoch2>=80,-1,1))
+stochvote3=iff(stoch3<80 and stoch3>20,0,iff(stoch3>=80,-1,1))
+
+//STOCH verdict
+stochsum = (stochvote1 + stochvote2 + stochvote3)/3
+
+//Stoch RSI 
+
+srk1 = sma(stoch(rsi(close, 5), rsi(close, 5), rsi(close, 5), 5), 3)
+srk2 = sma(stoch(rsi(close, 14), rsi(close, 14), rsi(close, 14), 14), 3)
+srk3 = sma(stoch(rsi(close, 20), rsi(close, 20), rsi(close, 20), 20), 3)
+
+stochrsivote1=iff(srk1<80 and srk1>20,0,iff(srk1>=80,-1,1))
+stochrsivote2=iff(srk2<80 and srk2>20,0,iff(srk2>=80,-1,1))
+stochrsivote3=iff(srk3<80 and srk3>20,0,iff(srk3>=80,-1,1))
+
+//stochRSI verdict
+stochrsisum = (stochrsivote1 + stochrsivote2 + stochrsivote3)/3
+
+//Williamsom (wpr)
+
+wprvote1=iff(wpr(5)<-20 and wpr(5)>-80,0,iff(wpr(5)>=-20,-1,1))
+wprvote2=iff(wpr(14)<-20 and wpr(14)>-80,0,iff(wpr(14)>=-20,-1,1))
+wprvote3=iff(wpr(20)<-20 and wpr(20)>-80,0,iff(wpr(20)>=-20,-1,1))
+
+//Williamsom verdict
+wprsum = (wprvote1 + wprvote2 + wprvote3)/3
+
+//MFI (mfi)
+
+mfivote1=iff(mfi(close,5)<80 and mfi(close,5)>20,0,iff(mfi(close,5)>=80,-1,1))
+mfivote2=iff(mfi(close,14)<80 and mfi(close,14)>20,0,iff(mfi(close,14)>=80,-1,1))
+mfivote3=iff(mfi(close,20)<80 and mfi(close,20)>20,0,iff(mfi(close,20)>=80,-1,1))
+
+//MFI verdict
+mfisum = (mfivote1 + mfivote2 + mfivote3)/3
+
+
+
+
+
+//Williamson %R and MFI verdict
+
+verdictsum16 = (wprsum + mfisum)
+//verdictrating16 = iff(verdictsum16==0,0,iff(verdictsum16>0,-1,1))
+
+//Stochastic and Stochastic RSI verdict
+
+verdictsum17 = (stochsum + stochrsisum)
+//verdictrating17 = iff(verdictsum17==0,0,iff(verdictsum17>0,-1,1))
+
+//RSI verdict
+
+verdictsum18 = (rsisum)
+//verdictrating18 = iff(verdictsum18==0,0,iff(verdictsum18>0,-1,1))
+
+
+
+///////////////////////////////////////FINAL RESULT//////////////////////////////////////////////////////
+
+
+
+
+
+
+//Final Vote and RESULT section
+
+//when volume present
+verdict_vol = 3*verdictsum1 + 2*verdictsum2 + 1*verdictsum3 + 3*verdictsum4 + 2*verdictsum5 + 1*verdictsum6 + 2*verdictsum71 + 1*verdictsum72 + 1*verdictsum8 + 1*verdictsum9 + 3*verdictsum10 + 2*verdictsum11 + 3*verdictsum12 + 1*verdictsum13 + 2*verdictsum14 + 3*verdictsum15 + 2*verdictsum16 + 1*verdictsum17 + 3*verdictsum18
+
+//when volume absent
+verdict_novol = 3*verdictsum1 + 2*verdictsum2 + 1*verdictsum3 + 3*verdictsum4 + 2*verdictsum5 + 1*verdictsum6 + 1*verdictsum8 + 1*verdictsum9 + 3*verdictsum10 + 2*verdictsum11 + 3*verdictsum12 + 1*verdictsum13 + 2*verdictsum14 + 3*verdictsum15 + 2*verdictsum16 + 1*verdictsum17 + 3*verdictsum18
+
+
+finalverdict = volume==na?verdict_novol:verdict_vol
+
+
+
+//final plot
+
+colvalue = iff(finalverdict>=5,10,iff(finalverdict<=-5,9.9,9.8))
+
+plot(colvalue, color=colvalue==10?color.blue:colvalue==9.9?color.red:color.black, style=plot.style_columns)
+
+//plot(finalverdict,color=color.white,style=plot.style_line)
+
